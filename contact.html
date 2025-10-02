@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choco Charms — Contact Us</title>
+  <style>
+    :root {
+      --red: #b22222;
+      --lightred: #ff4d4d;
+      --white: #ffffff;
+      --muted: #444;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+   body {
+  font-family: Arial, sans-serif;
+  background: #f8f8f8;
+  margin: 0;
+  padding: 0;
+}
+/* Navbar (Header) background */
+header {
+  background-color: #b22222; /* 🔴 Red background */
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo area ko row me karna */
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* logo aur text ke beech space */
+}
+
+/* Logo image */
+header .logo img {
+  height: 70px;
+  width: auto;
+  border-radius: 8px;
+  background: #fcfbfb;
+  padding: 6px;
+}
+
+/* Texts right side of logo */
+header .logo-text h1 {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+header .logo-text p {
+  font-size: 14px;
+  margin: 2px 0 0 0;
+  color: #ffe4e1;
+  font-style: italic;
+}
+
+
+/* Navbar Menu */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+  white-space: nowrap;   /* 🚀 nav items ko break hone se rokta hai */
+}
+
+
+/* Underline Hover Animation */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #ffe4e1;
+}
+
+/* Hamburger Button */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  nav ul {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    width: 250px;
+    background: #b22222;
+    flex-direction: column;
+    gap: 20px;
+    padding: 60px 20px;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    z-index: 999;
+  }
+
+  nav ul li a {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  nav ul.active {
+    left: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 28px;
+  }
+}
+
+    /* Center Card */
+    .center-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h2 { color: var(--red); margin-bottom: 12px; }
+    p.lead { color: var(--muted); margin-bottom: 20px; }
+    .contact-info p { margin: 6px 0; color: var(--red); font-size: 14px; }
+
+    /* Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      margin-top: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(178,34,34,0.3);
+      font-size: 14px;
+      width: 100%;
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    button {
+      background: linear-gradient(90deg, var(--red), var(--lightred));
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      color: var(--white);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 18px rgba(178,34,34,0.3);
+    }
+
+    button:hover { opacity: 0.9; }
+    button:active { transform: translateY(1px); }
+
+    /* Footer */
+ footer {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-container h2,
+.footer-container h3 {
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.footer-about p { line-height: 1.6; }
+
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin: 8px 0; }
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer-links ul li a:hover { color: #ffd700; }
+
+.footer-contact p { margin: 6px 0; }
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 8px;
+  font-size: 20px;
+  color: #fff;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: #ffd700;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  font-size: 14px;
+}
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <!-- New Logo -->
+    <img src="chococharms.png.logo.jpeg" alt="Choco Charms Logo">
+
+    <!-- Name + Tagline (right side of logo) -->
+    <div class="logo-text">
+      <h1>Choco Charms</h1>
+      <p>🍩 “Jahan mithaas aur charm milte hain ek saath.”</p>
+    </div>
+  </div>
+
+  <!-- Hamburger Button (mobile ke liye) -->
+  <button class="menu-toggle" id="menuToggle">&#9776;</button>
+
+  <nav>
+    <ul id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="sweets.html">Products – Sweets</a></li>
+      <li><a href="bakery.html">Products – Bakery</a></li>
+      <li><a href="hampers.html">Gift Hampers</a></li>
+      <li><a href="Shopping Cart.html">Cart</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="center-wrapper">
+  <div class="card">
+    <section class="contact">
+      <h2>Contact Us</h2>
+      <p class="lead">You can reach us using the details below or send us a quick message.</p>
+      <div class="contact-info">
+        <p><strong>Address:</strong> Shop #12, Main Boulevard, Gulshan-e-Iqbal, Karachi, Pakistan</p>
+        <p><strong>Phone:</strong> 0311-8967116</p>
+        <p><strong>Email:</strong> <a href="mailto:Yahiyaalam804@gmail.com">Yahiyaalam804@gmail.com</a></p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2>Send Us a Message</h2>
+      <form onsubmit="return handleSubmit(event)">
+        <div>
+          <label for="name">Your Name:</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div>
+          <label for="email">Your Email:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div>
+          <label for="message">Message:</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- ===== Footer Start ===== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h2>choco charms</h2>
+      <p>Delicious cakes, sweets, and baked items freshly made every day with love and care.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sweets.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>📍 Karachi, Pakistan</p>
+      <p>📞 +92 300 1234567</p>
+      <p>✉️ info@chococharms.com</p>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 chococharms. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const msg = document.getElementById('message').value;
+    alert('Thank you ' + name + '! Your message has been received.\\n\\nMessage preview:\\n' + msg.substring(0,140) + (msg.length>140? '...':''));
+    e.target.reset();
+    return false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gift Hampers - Updated Cards</title>
+  <style>
+   /* General Body */
+ body {
+  font-family: Arial, sans-serif;
+  background: #f8f8f8;
+  margin: 0;
+  padding: 0;
+}
+/* Navbar (Header) background */
+header {
+  background-color: #b22222; /* 🔴 Red background */
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo area ko row me karna */
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* logo aur text ke beech space */
+}
+
+/* Logo image */
+header .logo img {
+  height: 70px;
+  width: auto;
+  border-radius: 8px;
+  background: #fcfbfb;
+  padding: 6px;
+}
+
+/* Texts right side of logo */
+header .logo-text h1 {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+header .logo-text p {
+  font-size: 14px;
+  margin: 2px 0 0 0;
+  color: #ffe4e1;
+  font-style: italic;
+}
+
+
+/* Navbar Menu */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+  white-space: nowrap;   /* 🚀 nav items ko break hone se rokta hai */
+}
+
+
+/* Underline Hover Animation */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #ffe4e1;
+}
+
+/* Hamburger Button */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  nav ul {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    width: 250px;
+    background: #b22222;
+    flex-direction: column;
+    gap: 20px;
+    padding: 60px 20px;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    z-index: 999;
+  }
+
+  nav ul li a {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  nav ul.active {
+    left: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 28px;
+  }
+}
+/* header / page title (optional) */
+.page-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; }
+.page-header h1 { color:#b22222; font-size:24px; }
+
+/* grid */
+.product-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap:20px;
+}
+
+/* product card */
+.product-card {
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  overflow:hidden;
+  text-align:center;
+  padding-bottom:14px;
+  transition: transform .22s ease, box-shadow .22s ease;
+  cursor:pointer;
+  position:relative;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow:0 18px 40px rgba(0,0,0,0.12); }
+.product-card .card-media { width:100%; height:160px; overflow:hidden; border-bottom:1px solid #f0f0f0; }
+.product-card img { width:100%; height:100%; object-fit:cover; display:block; }
+.product-card h3 { margin:10px 12px 6px; font-size:18px; color:#b22222; }
+.product-card .description { font-size:13px; color:#666; margin:0 12px 10px; min-height:36px; }
+.product-card .price { margin:8px 0 6px; font-size:15px; color:#444; }
+.product-card .price .price-value { color:#c00; font-weight:700; }
+
+.product-card .weights { display:flex; justify-content:center; gap:8px; margin:8px 12px; }
+.product-card .weight-btn {
+  border:1px solid #c00; background:#fff; color:#c00;
+  padding:6px 8px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:700;
+  transition: all .18s ease;
+}
+.product-card .weight-btn.active, .product-card .weight-btn:hover {
+  background:#c00; color:#fff;
+  transform: translateY(-2px);
+}
+
+.product-card .card-actions { padding:0 12px 12px; }
+.product-card .add-btn {
+  width:100%; display:inline-block; padding:10px 12px; border-radius:10px; border:none;
+  background:#b22222; color:#fff; font-weight:800; font-size:14px; cursor:pointer; transition: background .18s;
+}
+.product-card .add-btn:hover { background:#900; }
+
+/* modal backdrops */
+.modal-backdrop {
+  position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.5); z-index:999;
+}
+.modal-backdrop.show { display:flex; }
+
+/* nutrition modal */
+.modal {
+  background:#fff; border-radius:14px; padding:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.2);
+  width:min(920px, 96%); max-height:90vh; overflow:auto;
+}
+.modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; }
+.modal-header h2 { color:#b22222; font-size:20px; }
+.close-btn {
+  background:#fff0f0; border-radius:50%; width:36px; height:36px; border:none; cursor:pointer; color:#b22222; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+}
+.close-btn:hover { background:#b22222; color:#fff; }
+
+/* modal content layout */
+.modal-content { display:flex; gap:18px; flex-wrap:wrap; }
+.modal-left, .modal-right { flex:1; min-width:260px; }
+
+/* --- LEFT SIDE (image, weights, price, add btn) --- */
+.modal-left { text-align:center; }
+.modal-left img { width:100%; border-radius:10px; object-fit:cover; max-height:320px; }
+.modal-left h3 { margin:10px 0; color:#333; }
+.modal-left .weights { margin:10px 0; display:flex; justify-content:center; gap:8px; }
+.modal-left .weight-btn {
+  border:1px solid #c00; background:#fff; color:#c00;
+  padding:6px 10px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:700;
+  transition: all .18s ease;
+}
+.modal-left .weight-btn.active, .modal-left .weight-btn:hover {
+  background:#c00; color:#fff;
+  transform: translateY(-2px);
+}
+.modal-left .modal-price { margin:8px 0; color:#c00; font-weight:700; font-size:16px; }
+.modal-left .add-btn {
+  margin-top:10px; border-radius:10px; padding:10px 14px; background:#b22222; color:#fff; border:none; font-weight:800; cursor:pointer;
+  transition: background .18s ease;
+}
+.modal-left .add-btn:hover { background:#900; }
+
+/* --- RIGHT SIDE (nutrition, ingredients) --- */
+.nutri-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap:10px; margin-top:8px; }
+.nutri-item {
+  background: #fff7f7; padding:12px; border-radius:10px; border:1px solid #f5d5d5;
+  font-size:14px; text-align:center; font-weight:700; color:#333;
+}
+#ingredientsText {
+  margin-top:10px; font-size:14px; color:#444; background:#fff9f9; padding:10px; border-radius:10px; line-height:1.5;
+  border:1px solid #f5d5d5;
+}
+
+/* add-to-cart small modal */
+.addcart-modal {
+  width:min(420px, 94%); background:#fff; border-radius:14px; padding:20px; box-shadow:0 12px 40px rgba(0,0,0,0.22);
+  position:relative; text-align:left;
+}
+.addcart-modal h2 { color:#b22222; margin-bottom:10px; font-size:20px; text-align:center; }
+.addcart-group { margin:12px 0; }
+.addcart-group label { display:block; font-weight:700; color:#b22222; margin-bottom:6px; }
+.quantity-input { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; font-size:16px; }
+.weight-select { display:flex; gap:8px; margin-top:8px; }
+.weight-select button {
+  flex:1; padding:10px; border-radius:8px; border:2px solid #c00; background:#fff; color:#c00; font-weight:800; cursor:pointer;
+}
+.weight-select button.active, .weight-select button:hover { background:#c00; color:#fff; }
+
+/* confirm button */
+.addcart-confirm-btn {
+  width:100%; padding:12px; border-radius:10px; border:none; background:#b22222; color:#fff; font-weight:800; font-size:16px; cursor:pointer;
+  margin-top:12px;
+}
+.addcart-success { margin-top:12px; padding:10px; border-radius:10px; background:linear-gradient(135deg,#ffafbd,#ffc3a0); color:#fff; font-weight:800; text-align:center; display:none; }
+
+/* small helpers */
+.kv { font-weight:700; color:#444; }
+footer {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-container h2,
+.footer-container h3 {
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.footer-about p { line-height: 1.6; }
+
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin: 8px 0; }
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer-links ul li a:hover { color: #ffd700; }
+
+.footer-contact p { margin: 6px 0; }
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 8px;
+  font-size: 20px;
+  color: #fff;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: #ffd700;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <!-- New Logo -->
+    <img src="chococharms.png.logo.jpeg" alt="Choco Charms Logo">
+
+    <!-- Name + Tagline (right side of logo) -->
+    <div class="logo-text">
+      <h1>Choco Charms</h1>
+      <p>🍩 “Jahan mithaas aur charm milte hain ek saath.”</p>
+    </div>
+  </div>
+
+  <!-- Hamburger Button (mobile ke liye) -->
+  <button class="menu-toggle" id="menuToggle">&#9776;</button>
+
+  <nav>
+    <ul id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="sweets.html">Products – Sweets</a></li>
+      <li><a href="bakery.html">Products – Bakery</a></li>
+      <li><a href="hampers.html">Gift Hampers</a></li>
+      <li><a href="Shopping Cart.html">Cart</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+  <div class="page-header">
+    <h1>Exclusive Gift Hampers</h1>
+    <div>London Bakers &amp; Sweets</div>
+  </div>
+<section class="product-grid">
+
+  <div class="product-card" 
+       data-name="Sweet Delight Hamper" 
+       data-base-price="12" 
+       data-desc="1.5kg assorted sweets" 
+       data-nutrition="Calories:420|Protein:6|Fat:15|Carbs:68|Sugar:40" 
+       data-ingredients="Besan Ladoo, Gulab Jamun, Barfi, Sugar, Ghee, Milk Powder">
+
+    <div class="card-media">
+      <img src="Sweet Delight Hamper.jpeg" alt="Sweet Delight Hamper">
+    </div>
+
+    <h3>Sweet Delight Hamper</h3>
+    <p class="description">$12 | 1.5kg assorted sweets</p> <!-- ✅ Updated Dollar -->
+    
+    <div class="weights"></div>
+    
+    <p class="price">$ <span class="price-value">12</span></p> <!-- ✅ Updated Dollar -->
+    
+    <div class="card-actions">
+      <button class="add-btn">ADD</button>
+    </div>
+  </div>
+
+    <!-- 2 -->
+   <div class="product-card" data-name="Chocolate Fantasy Hamper" data-base-price="18" data-desc="1.8kg chocolates & sweets" data-nutrition="Calories:480|Protein:5|Fat:22|Carbs:60|Sugar:35" data-ingredients="Dark Chocolate, Milk Chocolate, Cocoa Butter, Sugar, Nuts">
+  <div class="card-media"><img src="Chocolate Fantasy Hamper.jpeg" alt="Chocolate Fantasy Hamper"></div>
+  <h3>Chocolate Fantasy Hamper</h3>
+  <p class="description">$18 | 1.8kg chocolates & sweets</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">18</span></p>
+  <div class="card-actions"><button class="add-btn">ADD</button></div>
+</div>
+
+
+   <!-- 3 -->
+<div class="product-card" 
+     data-name="Bakery Mix Hamper" 
+     data-base-price="12" 
+     data-desc="2kg assorted bakery goodies" 
+     data-nutrition="Calories:410|Protein:7|Fat:18|Carbs:55|Sugar:25" 
+     data-ingredients="Cookies, Muffins, Tea Cakes, Flour, Butter, Sugar, Eggs">
+  <div class="card-media">
+    <img src="Bakery Mix Hamper.jpeg" alt="Bakery Mix Hamper">
+  </div>
+  <h3>Bakery Mix Hamper</h3>
+  <p class="description">$ 12 | 2kg assorted bakery goodies</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">12</span></p>
+  <div class="card-actions">
+    <button class="add-btn">ADD</button>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="product-card" 
+     data-name="Premium Dry Fruit Hamper" 
+     data-base-price="12" 
+     data-desc="2.5kg premium dry fruits" 
+     data-nutrition="Calories:520|Protein:12|Fat:32|Carbs:48|Sugar:12" 
+     data-ingredients="Almonds, Cashews, Pistachios, Walnuts, Raisins, Dates">
+  <div class="card-media">
+    <img src="Premium Dry Fruit Hamper.jpeg" alt="Premium Dry Fruit Hamper">
+  </div>
+  <h3>Premium Dry Fruit Hamper</h3>
+  <p class="description">$ 10 | 2.5kg premium dry fruits</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">10</span></p>
+  <div class="card-actions">
+    <button class="add-btn">ADD</button>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="product-card" 
+     data-name="Festive Delight Hamper" 
+     data-base-price="12" 
+     data-desc="2kg festive mix" 
+     data-nutrition="Calories:430|Protein:6|Fat:17|Carbs:65|Sugar:38" 
+     data-ingredients="Assorted Mithai, Namkeen Mix, Soan Papdi, Dry Fruits">
+  <div class="card-media">
+    <img src="Festive Delight Hamper.jpeg" alt="Festive Delight Hamper">
+  </div>
+  <h3>Festive Delight Hamper</h3>
+  <p class="description">$ 11 | 2kg festive mix</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">11</span></p>
+  <div class="card-actions">
+    <button class="add-btn">ADD</button>
+  </div>
+</div>
+
+
+   <!-- 6 -->
+<div class="product-card" 
+     data-name="Classic Mithai Hamper" 
+     data-base-price="11" 
+     data-desc="1.2kg classic mithai" 
+     data-nutrition="Calories:440|Protein:5|Fat:16|Carbs:70|Sugar:42" 
+     data-ingredients="Barfi, Ladoo, Peda, Rasgulla, Sugar, Milk Solids, Ghee">
+  <div class="card-media">
+    <img src="Classic Mithai Hamper.jpeg" alt="Classic Mithai Hamper">
+  </div>
+  <h3>Classic Mithai Hamper</h3>
+  <p class="description">$ 11 | 1.2kg classic mithai</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">11</span></p>
+  <div class="card-actions"><button class="add-btn">ADD</button></div>
+</div>
+
+<!-- 7 -->
+<div class="product-card" 
+     data-name="Royal Treat Hamper" 
+     data-base-price="14" 
+     data-desc="3kg royal treats" 
+     data-nutrition="Calories:500|Protein:10|Fat:25|Carbs:62|Sugar:32" 
+     data-ingredients="Premium Mithai, Dry Fruits, Handmade Chocolates">
+  <div class="card-media">
+    <img src="Royal Treat Hamper.jpeg" alt="Royal Treat Hamper">
+  </div>
+  <h3>Royal Treat Hamper</h3>
+  <p class="description">$ 14 | 3kg royal treats</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">14</span></p>
+  <div class="card-actions"><button class="add-btn">ADD</button></div>
+</div>
+
+<!-- 8 -->
+<div class="product-card" 
+     data-name="Assorted Cookies Hamper" 
+     data-base-price="10" 
+     data-desc="1.5kg assorted cookies" 
+     data-nutrition="Calories:430|Protein:6|Fat:20|Carbs:58|Sugar:30" 
+     data-ingredients="Butter Cookies, Chocolate Chip Cookies, Oats Cookies">
+  <div class="card-media">
+    <img src="Assorted Cookies Hamper.jpeg" alt="Assorted Cookies Hamper">
+  </div>
+  <h3>Assorted Cookies Hamper</h3>
+  <p class="description">$ 10 | 1.5kg assorted cookies</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">10</span></p>
+  <div class="card-actions"><button class="add-btn">ADD</button></div>
+</div>
+
+<!-- 9 -->
+<div class="product-card" 
+     data-name="Chocolate & Sweets Combo" 
+     data-base-price="13" 
+     data-desc="2kg choc + sweets combo" 
+     data-nutrition="Calories:470|Protein:7|Fat:22|Carbs:64|Sugar:36" 
+     data-ingredients="Assorted Mithai, Milk Chocolate, Dark Chocolate, Nuts">
+  <div class="card-media">
+    <img src="Chocolate & Sweets Combo.jpeg" alt="Chocolate & Sweets Combo">
+  </div>
+  <h3>Chocolate & Sweets Combo</h3>
+  <p class="description">$ 13 | 2kg choc + sweets combo</p>
+  <div class="weights"></div>
+  <p class="price">$ <span class="price-value">13</span></p>
+  <div class="card-actions"><button class="add-btn">ADD</button></div>
+</div>
+    <!-- 10 -->
+    <div class="product-card" data-name="Golden Celebration Hamper" data-base-price="28" data-desc="4kg grand celebration hamper" data-nutrition="Calories:510|Protein:9|Fat:26|Carbs:60|Sugar:34" data-ingredients="Premium Mithai, Dry Fruits, Honey, Special Chocolates">
+      <div class="card-media"><img src="Golden Celebration Hamper.jpeg" alt="Golden Celebration Hamper"></div>
+      <h3>Golden Celebration Hamper</h3>
+      <p class="description">$28 | 4kg grand celebration hamper</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">28</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 11 -->
+    <div class="product-card" data-name="Tea Time Hamper" data-base-price="12" data-desc="1.4kg tea time treats" data-nutrition="Calories:400|Protein:5|Fat:14|Carbs:68|Sugar:28" data-ingredients="Tea Cakes, Biscuits, Rusks, Namkeen Snacks">
+      <div class="card-media"><img src="Tea Time Hamper.jpeg" alt="Tea Time Hamper"></div>
+      <h3>Tea Time Hamper</h3>
+      <p class="description">$12 | 1.4kg tea time treats</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">12</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 12 -->
+    <div class="product-card" data-name="Special Occasion Hamper" data-base-price="17" data-desc="2.2kg special occasion mix" data-nutrition="Calories:460|Protein:8|Fat:20|Carbs:62|Sugar:34" data-ingredients="Assorted Mithai, Chocolates, Savory Mix, Dry Fruits">
+      <div class="card-media"><img src="Special Occasion Hamper.jpeg" alt="Special Occasion Hamper"></div>
+      <h3>Special Occasion Hamper</h3>
+      <p class="description">$17 | 2.2kg special occasion mix</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">17</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 13 -->
+    <div class="product-card" data-name="Sweet & Savory Mix Hamper" data-base-price="19" data-desc="2.3kg sweet & savory mix" data-nutrition="Calories:450|Protein:7|Fat:18|Carbs:66|Sugar:30" data-ingredients="Mithai, Namkeen Mixture, Mathri, Dry Fruits">
+      <div class="card-media"><img src="Sweet & Savory Mix Hamper.jpeg" alt="Sweet & Savory Mix Hamper"></div>
+      <h3>Sweet & Savory Mix Hamper</h3>
+      <p class="description">$19 | 2.3kg sweet & savory mix</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">19</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="product-card" data-name="Mini Gift Hamper" data-base-price="9" data-desc="1kg mini gift hamper" data-nutrition="Calories:420|Protein:6|Fat:15|Carbs:65|Sugar:38" data-ingredients="Barfi, Gulab Jamun, Cookies, Namkeen Pack">
+      <div class="card-media"><img src="Mini Gift Hamper.jpeg" alt="Mini Gift Hamper"></div>
+      <h3>Mini Gift Hamper</h3>
+      <p class="description">$9 | 1kg mini gift hamper</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">9</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="product-card" data-name="Luxury Delight Hamper" data-base-price="30" data-desc="4.2kg luxury delights" data-nutrition="Calories:520|Protein:11|Fat:28|Carbs:58|Sugar:32" data-ingredients="Premium Mithai, Handmade Chocolates, Exotic Dry Fruits">
+      <div class="card-media"><img src="Luxury Delight Hamper.jpeg" alt="Luxury Delight Hamper"></div>
+      <h3>Luxury Delight Hamper</h3>
+      <p class="description">$30 | 4.2kg luxury delights</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">30</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="product-card" data-name="Family Treat Hamper" data-base-price="24" data-desc="3.5kg family treat" data-nutrition="Calories:480|Protein:9|Fat:24|Carbs:62|Sugar:34" data-ingredients="Sweets, Snacks, Cookies, Chocolates, Dry Fruits">
+      <div class="card-media"><img src="Family Treat Hamper.jpeg" alt="Family Treat Hamper"></div>
+      <h3>Family Treat Hamper</h3>
+      <p class="description">$24 | 3.5kg family treat</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">24</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="product-card" data-name="Festival Special Hamper" data-base-price="21" data-desc="3kg festival special" data-nutrition="Calories:450|Protein:7|Fat:19|Carbs:64|Sugar:36" data-ingredients="Rasgulla, Barfi, Mathri, Dry Fruits, Soan Papdi">
+      <div class="card-media"><img src="Festival Special Hamper.jpeg" alt="Festival Special Hamper"></div>
+      <h3>Festival Special Hamper</h3>
+      <p class="description">$21 | 3kg festival special</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">21</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="product-card" data-name="New Year Hamper" data-base-price="15" data-desc="2kg new year treats" data-nutrition="Calories:490|Protein:8|Fat:25|Carbs:61|Sugar:35" data-ingredients="Premium Chocolates, Cookies, Namkeen, Mithai">
+      <div class="card-media"><img src="New Year Hamper.jpeg" alt="New Year Hamper"></div>
+      <h3>New Year Hamper</h3>
+      <p class="description">$15 | 2kg new year treats</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">15</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 19 -->
+    <div class="product-card" data-name="Premium Mix Hamper" data-base-price="27" data-desc="3.8kg premium mix" data-nutrition="Calories:500|Protein:10|Fat:27|Carbs:59|Sugar:33" data-ingredients="Mithai, Savories, Exotic Chocolates, Dry Fruits">
+      <div class="card-media"><img src="Premium Mix Hamper.jpeg" alt="Premium Mix Hamper"></div>
+      <h3>Premium Mix Hamper</h3>
+      <p class="description">$27 | 3.8kg premium mix</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">27</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+    <!-- 20 -->
+    <div class="product-card" data-name="Chocolate Lovers Hamper" data-base-price="20" data-desc="2.7kg chocolate lovers pack" data-nutrition="Calories:520|Protein:8|Fat:30|Carbs:56|Sugar:37" data-ingredients="Milk Chocolate, Dark Chocolate, Truffles, Cocoa">
+      <div class="card-media"><img src="Chocolate Lovers Hamper.jpeg" alt="Chocolate Lovers Hamper"></div>
+      <h3>Chocolate Lovers Hamper</h3>
+      <p class="description">$20 | 2.7kg chocolate lovers pack</p>
+      <div class="weights"></div>
+      <p class="price">$ <span class="price-value">20</span></p>
+      <div class="card-actions"><button class="add-btn">ADD</button></div>
+    </div>
+
+  </section>
+
+
+
+  <!-- Add to Cart Modal (shared) -->
+  <div class="modal-backdrop" id="addCartBackdrop">
+    <div class="addcart-modal" id="addCartModal" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeAddCart" style="position:absolute; right:12px; top:12px;">×</button>
+      <h2>Add to Cart</h2>
+
+      <div class="addcart-group">
+        <label for="quantityInput">Quantity</label>
+        <input type="number" id="quantityInput" class="quantity-input" min="1" max="20" value="1" />
+      </div>
+
+      <div class="addcart-group">
+        <label>Choose Weight</label>
+        <div class="weight-select" id="addcartWeightSelect"></div>
+      </div>
+
+      <button class="addcart-confirm-btn" id="confirmAddCart">Add to Cart</button>
+
+      <div class="addcart-success" id="addcartSuccess"></div>
+    </div>
+  </div>
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h2>choco charms</h2>
+      <p>Delicious cakes, sweets, and baked items freshly made every day with love and care.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sweets.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>📍 Karachi, Pakistan</p>
+      <p>📞 +92 300 1234567</p>
+      <p>✉️ info@chococharms.com</p>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 chococharms. All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+/* === cards.js ===
+   Fixed:
+   - Always save numeric price & quantity
+   - Prevent NaN in cart
+   - Quantity bar now stays inside popup
+   - Currency changed from ₨ to $
+*/
+
+/* Helpers */
+function formatNumber(n){ return new Intl.NumberFormat().format(n); }
+
+/* Create weight buttons for a card based on base price */
+function createWeightButtons(basePrice){
+  const small = Math.round(basePrice);
+  const medium = Math.round(basePrice * 1.4);
+  const large = Math.round(basePrice * 1.8);
+  return [
+    {label: 'Small', weight: 'S', price: small},
+    {label: 'Medium', weight: 'M', price: medium},
+    {label: 'Large', weight: 'L', price: large},
+  ];
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('.product-card');
+  const addCartBackdrop = document.getElementById('addCartBackdrop');
+  const addcartWeightSelect = document.getElementById('addcartWeightSelect');
+  const quantityInput = document.getElementById('quantityInput');
+  const confirmAddCart = document.getElementById('confirmAddCart');
+  const closeAddCart = document.getElementById('closeAddCart');
+  const addcartSuccess = document.getElementById('addcartSuccess');
+
+  let activeCard = null;
+
+  /* Build weight buttons in each card and set initial price */
+  cards.forEach(card => {
+    const base = Number(card.dataset.basePrice) || 0;
+    const weights = createWeightButtons(base);
+    const weightsContainer = card.querySelector('.weights');
+    weightsContainer.innerHTML = '';
+    weights.forEach((w, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'weight-btn' + (idx===0 ? ' active' : '');
+      btn.type = 'button';
+      btn.dataset.price = w.price;
+      btn.dataset.weight = w.weight;
+      // ✅ Dollar sign instead of ₨
+      btn.textContent = `${w.label} • $ ${formatNumber(w.price)}`;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        weightsContainer.querySelectorAll('.weight-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        card.querySelector('.price-value').textContent = w.price;
+        card.dataset.currentPrice = w.price;
+      });
+      weightsContainer.appendChild(btn);
+    });
+
+    card.querySelector('.price-value').textContent = weights[0].price;
+    card.dataset.currentPrice = weights[0].price;
+  });
+
+  /* Open add-to-cart modal */
+  function openAddCartForCard(card){
+    activeCard = card;
+    addcartSuccess.style.display = 'none';
+    quantityInput.value = 1;
+    const weightBtns = card.querySelectorAll('.weight-btn');
+    addcartWeightSelect.innerHTML = '';
+    weightBtns.forEach(b => {
+      const btn = b.cloneNode(true);
+      btn.classList.remove('active');
+      if (b.classList.contains('active')) btn.classList.add('active');
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        addcartWeightSelect.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+        btn.classList.add('active');
+      });
+      addcartWeightSelect.appendChild(btn);
+    });
+    addCartBackdrop.classList.add('show');
+
+    // ✅ Center popup content
+    const modal = addCartBackdrop.querySelector('.addcart-modal');
+    if(modal){
+      modal.style.overflow = "hidden";
+      modal.style.display = "flex";
+      modal.style.flexDirection = "column";
+      modal.style.alignItems = "center";
+      modal.style.justifyContent = "center";
+      quantityInput.style.width = "80px";
+      quantityInput.style.margin = "10px auto";
+      quantityInput.style.textAlign = "center";
+    }
+  }
+
+  /* Event bindings */
+  cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.add-btn') || e.target.closest('.weight-btn')) return;
+    });
+    card.querySelector('.add-btn').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      activeCard = card;
+      openAddCartForCard(card);
+    });
+  });
+
+  closeAddCart.addEventListener('click', () => {
+    addCartBackdrop.classList.remove('show');
+    addcartSuccess.style.display = 'none';
+  });
+  addCartBackdrop.addEventListener('click', (e) => { if (e.target === addCartBackdrop) addCartBackdrop.classList.remove('show'); });
+
+  confirmAddCart.addEventListener('click', () => {
+    const qty = parseInt(quantityInput.value) || 1;
+    if (qty < 1 || qty > 100) {
+      alert('Please enter a valid quantity (1-100).');
+      return;
+    }
+    const selBtn = addcartWeightSelect.querySelector('button.active') || addcartWeightSelect.querySelector('button');
+    if (!selBtn) {
+      alert('Please select a weight/variant.');
+      return;
+    }
+    const pricePerUnit = Number(selBtn.dataset.price) || 0;
+    const weightLabel = selBtn.dataset.weight || '';
+    const productName = activeCard ? activeCard.dataset.name : 'Product';
+    const total = pricePerUnit * qty;
+
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const existing = cart.find(i => i.name === productName && i.weight === weightLabel);
+    if (existing) {
+      existing.quantity = Number(existing.quantity) + qty;
+    } else {
+      cart.push({
+        name: productName,
+        weight: weightLabel,
+        price: pricePerUnit,
+        quantity: qty,
+        image: activeCard ? (activeCard.querySelector('img') ? activeCard.querySelector('img').src : '') : '',
+      });
+    }
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    // ✅ Dollar sign in cart success
+    addcartSuccess.innerHTML = `✅ Added ${qty} × ${productName} (${weightLabel}) to cart — $ ${formatNumber(total)}`;
+    addcartSuccess.style.display = 'block';
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      addCartBackdrop.classList.remove('show');
+    }
+  });
+});
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+</script>
+
+
+</body>
+</html>

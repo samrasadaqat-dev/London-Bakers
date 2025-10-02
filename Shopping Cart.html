@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <style>
+   body {
+  font-family: Arial, sans-serif;
+  background: #f8f8f8;
+  margin: 0;
+  padding: 0;
+}
+/* Navbar (Header) background */
+header {
+  background-color: #b22222; /* 🔴 Red background */
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo area ko row me karna */
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* logo aur text ke beech space */
+}
+
+/* Logo image */
+header .logo img {
+  height: 70px;
+  width: auto;
+  border-radius: 8px;
+  background: #fcfbfb;
+  padding: 6px;
+}
+
+/* Texts right side of logo */
+header .logo-text h1 {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+header .logo-text p {
+  font-size: 14px;
+  margin: 2px 0 0 0;
+  color: #ffe4e1;
+  font-style: italic;
+}
+
+
+/* Navbar Menu */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+  white-space: nowrap;   /* 🚀 nav items ko break hone se rokta hai */
+}
+
+
+/* Underline Hover Animation */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #ffe4e1;
+}
+
+/* Hamburger Button */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  nav ul {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    width: 250px;
+    background: #b22222;
+    flex-direction: column;
+    gap: 20px;
+    padding: 60px 20px;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    z-index: 999;
+  }
+
+  nav ul li a {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  nav ul.active {
+    left: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 28px;
+  }
+}
+
+    .container { max-width: 1200px; margin: 30px auto; padding: 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    h1 { text-align: center; margin-bottom: 30px; font-size: 28px; color: #222; grid-column: span 2; }
+
+    /* Cart Table */
+    .cart-box { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { text-align: center; padding: 14px; font-size: 15px; }
+    th { background: #ff4444; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    td img { height: 50px; border-radius: 8px; }
+    .qty-btn { background: #ff4444; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 5px; }
+    .remove-btn { background: #b22222; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+
+    /* Summary */
+    .summary { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .summary h2 { font-size: 20px; margin-bottom: 15px; }
+    .summary p { margin: 8px 0; font-size: 15px; }
+    .discount { display: flex; margin: 10px 0; }
+    .discount input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 8px 0 0 8px; }
+    .discount button { padding: 8px 15px; border: none; background: #ff4444; color: #fff; border-radius: 0 8px 8px 0; cursor: pointer; }
+
+    /* Payment */
+    .payment-box { background: #fff; padding: 20px; border-radius: 15px; margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .payment-method { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .payment-method img { height: 20px; }
+    .details { display: none; margin-top: 15px; }
+    .details input, .details textarea { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; }
+    .payment-btn {
+      background: linear-gradient(90deg, #ff4444, #b22222);
+      color: white; padding: 14px 20px;
+      border: none; border-radius: 10px;
+      cursor: pointer; font-size: 16px;
+      transition: 0.3s; width: 100%;
+    }
+    .payment-btn:hover { background: linear-gradient(90deg, #b22222, #ff4444); }
+
+    /* Recommended */
+    .recommended { grid-column: span 2; margin-top: 30px; }
+    .recommended h2 { text-align: center; margin-bottom: 20px; }
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 15px; }
+    .rec-card { background: #fff; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; padding: 15px; }
+    .rec-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; }
+    .rec-card h4 { margin: 10px 0; }
+
+    /* Steps */
+    .steps { grid-column: span 2; display: flex; justify-content: center; gap: 40px; margin-bottom: 25px; flex-wrap: wrap; }
+    .step { text-align: center; position: relative; }
+    .step::after { content: ""; position: absolute; top: 12px; right: -25px; width: 40px; height: 3px; background: #ff4444; }
+    .step:last-child::after { display: none; }
+    .step span { display: block; background: #ff4444; color: #fff; width: 25px; height: 25px; line-height: 25px; border-radius: 50%; margin: 0 auto 5px; }
+
+    /* Popup */
+    .popup {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 1000;
+    }
+    .popup-content {
+      background: #fff; padding: 40px; border-radius: 15px; text-align: center;
+      width: 90%; max-width: 400px; animation: popIn 0.5s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.3); position: relative;
+    }
+    .popup-content h2 { font-size: 28px; color: #b22222; margin-bottom: 15px; }
+    .popup-content p { font-size: 16px; margin-bottom: 20px; }
+    .ok-btn { background: linear-gradient(90deg, #ff4444, #b22222); color: white; padding: 12px 30px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    .ok-btn:hover { background: linear-gradient(90deg, #b22222, #ff4444); }
+    @keyframes popIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Confetti */
+    .confetti { position: absolute; width: 10px; height: 10px; background: red; animation: fall 3s linear infinite; }
+    @keyframes fall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(400px) rotate(360deg); opacity: 0; }
+    }
+
+    /* ✅ Responsive */
+    @media (max-width: 992px) {
+      .container { grid-template-columns: 1fr; }
+      h1 { grid-column: 1; font-size: 24px; }
+      .steps { gap: 20px; }
+    }
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+      header .logo h1 { font-size: 18px; }
+      nav ul { gap: 15px; margin-top: 10px; }
+      th, td { font-size: 14px; padding: 10px; }
+      .cart-box, .summary, .payment-box { padding: 15px; }
+      .rec-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      header { padding: 10px 15px; }
+      header .logo img { height: 40px; }
+      header .logo h1 { font-size: 16px; }
+      nav ul li a { font-size: 14px; }
+      h1 { font-size: 20px; }
+      table { font-size: 13px; }
+      td img { height: 40px; }
+      .qty-btn, .remove-btn { padding: 4px 8px; font-size: 12px; }
+      .payment-btn { font-size: 14px; padding: 12px; }
+      .popup-content { padding: 20px; }
+      .popup-content h2 { font-size: 22px; }
+      .popup-content p { font-size: 14px; }
+    }
+    footer {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-container h2,
+.footer-container h3 {
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.footer-about p { line-height: 1.6; }
+
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin: 8px 0; }
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer-links ul li a:hover { color: #ffd700; }
+
+.footer-contact p { margin: 6px 0; }
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 8px;
+  font-size: 20px;
+  color: #fff;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: #ffd700;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  font-size: 14px;
+}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <!-- New Logo -->
+    <img src="chococharms.png.logo.jpeg" alt="Choco Charms Logo">
+
+    <!-- Name + Tagline (right side of logo) -->
+    <div class="logo-text">
+      <h1>Choco Charms</h1>
+      <p>🍩 “Jahan mithaas aur charm milte hain ek saath.”</p>
+    </div>
+  </div>
+
+  <!-- Hamburger Button (mobile ke liye) -->
+  <button class="menu-toggle" id="menuToggle">&#9776;</button>
+
+  <nav>
+    <ul id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="sweets.html">Products – Sweets</a></li>
+      <li><a href="bakery.html">Products – Bakery</a></li>
+      <li><a href="hampers.html">Gift Hampers</a></li>
+      <li><a href="Shopping Cart.html">Cart</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="container">
+  <!-- Steps -->
+  <div class="steps">
+    <div class="step"><span>1</span>Cart</div>
+    <div class="step"><span>2</span>Checkout</div>
+    <div class="step"><span>3</span>Confirmation</div>
+  </div>
+
+  <!-- Cart -->
+  <div class="cart-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+  </div>
+
+  <!-- Summary + Payment -->
+  <div>
+    <div class="summary">
+      <h2>Order Summary</h2>
+      <p id="subtotal">Subtotal: $0</p>
+      <p id="delivery">Delivery: $2</p>
+      <div class="discount">
+        <input type="text" id="discount-code" placeholder="Enter discount code">
+        <button onclick="applyDiscount()">Apply</button>
+      </div>
+      <p id="total">Total: $0</p>
+    </div>
+
+    <div class="payment-box">
+      <h2>Choose Payment Method</h2>
+      <div class="payment-method"><input type="radio" name="payment" value="card"> 💳 Card</div>
+      <div class="payment-method"><input type="radio" name="payment" value="jazz"> 📱 JazzCash</div>
+      <div class="payment-method"><input type="radio" name="payment" value="bank"> 🏦 Bank Transfer</div>
+      <div class="payment-method"><input type="radio" name="payment" value="cod"> 🚚 Cash on Delivery</div>
+
+      <div class="details" id="details-form">
+        <input type="text" placeholder="Full Name" required>
+        <input type="text" placeholder="Phone Number" required>
+        <textarea placeholder="Address" required></textarea>
+        <input type="password" placeholder="Pin Code" id="pin-field">
+      </div>
+      <button class="payment-btn" onclick="submitPayment()">Submit Payment</button>
+    </div>
+  </div>
+
+  <!-- Recommended -->
+  <div class="recommended">
+    <h2>You May Also Like</h2>
+    <div class="rec-grid">
+      <div class="rec-card"><img src="gula jamun.png"><h4>Gulab Jamun</h4></div>
+      <div class="rec-card"><img src="Rasgulla.jfif"><h4>Rasgulla</h4></div>
+      <div class="rec-card"><img src="Matildas-Chocolate-Cake.jpg"><h4>Chocolate Cake</h4></div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="congratsPopup">
+  <div class="popup-content" id="popup-content">
+    <h2>🎉 Congratulations! 🎉</h2>
+    <p>Your order has been placed successfully!</p>
+    <button class="ok-btn" onclick="closePopup()">OK</button>
+  </div>
+</div>
+<!-- ===== Footer Start ===== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h2>choco charms</h2>
+      <p>Delicious cakes, sweets, and baked items freshly made every day with love and care.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sweets.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>📍 Karachi, Pakistan</p>
+      <p>📞 +92 300 1234567</p>
+      <p>✉️ info@chococharms.com</p>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 chococharms. All Rights Reserved.</p>
+  </div>
+</footer>
+<script>
+ let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let tbody = document.querySelector("#cart-body");
+let subtotalEl = document.getElementById("subtotal");
+let totalEl = document.getElementById("total");
+let delivery = 2; // $2 delivery
+let subtotal = 0;
+
+function renderCart() {
+  tbody.innerHTML = "";
+  subtotal = 0;
+  cart.forEach((item, index) => {
+    let itemSubtotal = Number(item.price) * Number(item.quantity);
+    subtotal += itemSubtotal;
+    tbody.innerHTML += `
+      <tr>
+        <td>
+          <img src="${item.image || 'placeholder.jpeg'}" 
+               alt="${item.name}" 
+               style="width:50px; height:50px; object-fit:cover; border-radius:6px;">
+        </td>
+        <td>${item.name}</td>
+        <td>
+          <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+          ${item.quantity}
+          <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+        </td>
+        <td>$${item.price}</td>
+        <td>$${itemSubtotal}</td>
+        <td><button class="remove-btn" onclick="removeItem(${index})">❌</button></td>
+      </tr>`;
+  });
+  updateSummary();
+}
+
+function changeQty(index, delta) {
+  cart[index].quantity += delta;
+  if (cart[index].quantity <= 0) cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function updateSummary() {
+  subtotalEl.textContent = "Subtotal: $" + subtotal.toFixed(2);
+  let total = subtotal + delivery;
+  totalEl.textContent = "Total: $" + total.toFixed(2);
+}
+
+function applyDiscount() {
+  let code = document.getElementById("discount-code").value.trim();
+  if (code === "SWEET10") {
+    subtotal = subtotal * 0.9;
+    updateSummary();
+    alert("✅ Discount Applied!");
+  } else {
+    alert("❌ Invalid Code");
+  }
+}
+
+// Payment
+let radios = document.querySelectorAll('input[name="payment"]');
+let details = document.getElementById("details-form");
+let pinField = document.getElementById("pin-field");
+
+radios.forEach(radio => {
+  radio.addEventListener("change", () => {
+    details.style.display = "block";
+    if (radio.value === "cod") {
+      pinField.style.display = "none";
+    } else {
+      pinField.style.display = "block";
+    }
+  });
+});
+
+function submitPayment() {
+  let name = details.querySelector('input[placeholder="Full Name"]').value.trim();
+  let phone = details.querySelector('input[placeholder="Phone Number"]').value.trim();
+  let address = details.querySelector('textarea[placeholder="Address"]').value.trim();
+  let pin = pinField.value.trim();
+  let selectedPayment = document.querySelector('input[name="payment"]:checked');
+
+  if (!selectedPayment) { alert("⚠️ Please select payment method"); return; }
+  let paymentType = selectedPayment.value;
+  if (!name || !phone || !address || (paymentType !== "cod" && !pin)) {
+    alert("⚠️ Please fill in all required details");
+    return;
+  }
+  showCongrats();
+}
+
+function showCongrats() {
+  let popup = document.getElementById("congratsPopup");
+  popup.style.display = "flex";
+
+  // Confetti
+  let content = document.getElementById("popup-content");
+  for (let i = 0; i < 20; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*300 + "px";
+    c.style.background = ["#ff4444","#b22222","#FFD700","#FF69B4"][Math.floor(Math.random()*4)];
+    c.style.animationDuration = (Math.random()*2+2) + "s";
+    content.appendChild(c);
+  }
+}
+
+function closePopup() {
+  document.getElementById("congratsPopup").style.display = "none";
+  window.location.href = "index.html";
+}
+
+renderCart();
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+</script>
+
+
+</body>
+</html>

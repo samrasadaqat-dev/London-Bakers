@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>London Bakers & Sweets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  body {
+  font-family: Arial, sans-serif;
+  background: #f8f8f8;
+  margin: 0;
+  padding: 0;
+}
+/* Navbar (Header) background */
+header {
+  background-color: #b22222; /* 🔴 Red background */
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo area ko row me karna */
+header .logo {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* logo aur text ke beech space */
+}
+
+/* Logo image */
+header .logo img {
+  height: 70px;
+  width: auto;
+  border-radius: 8px;
+  background: #fcfbfb;
+  padding: 6px;
+}
+
+/* Texts right side of logo */
+header .logo-text h1 {
+  font-size: 26px;
+  font-weight: bold;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+header .logo-text p {
+  font-size: 14px;
+  margin: 2px 0 0 0;
+  color: #ffe4e1;
+  font-style: italic;
+}
+
+
+/* Navbar Menu */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  position: relative;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+  white-space: nowrap;   /* 🚀 nav items ko break hone se rokta hai */
+}
+
+
+/* Underline Hover Animation */
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #ffe4e1;
+}
+
+/* Hamburger Button */
+.menu-toggle {
+  display: none;
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+  }
+
+  nav ul {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    height: 100vh;
+    width: 250px;
+    background: #b22222;
+    flex-direction: column;
+    gap: 20px;
+    padding: 60px 20px;
+    transition: left 0.3s ease-in-out;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    z-index: 999;
+  }
+
+  nav ul li a {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  nav ul.active {
+    left: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 28px;
+  }
+}
+
+/* ================= SLIDER ================= */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  display: none;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+/* Arrows */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 30px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* ================= HERO ================= */
+.hero {
+  padding:28px 20px;
+  text-align:center;
+}
+.hero h2 {
+  font-size:36px;
+  letter-spacing:0.3px;
+  text-shadow:2px 4px 18px rgba(0,0,0,0.12);
+  margin:8px 0;
+}
+
+/* Section heading */
+.featured {
+  padding:18px 12px 36px;
+  text-align:center;
+  max-width:1200px;
+  margin: 0 auto 20px;
+}
+.featured h2 {
+  color:var(--accent);
+  font-size:28px;
+  margin-bottom:8px;
+}
+.section-desc {
+  color:#555;
+  max-width:800px;
+  margin:0 auto 22px;
+  line-height:1.5;
+}
+
+/* ================= PRODUCT GRID ================= */
+.product-grid {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  padding: 0 12px;
+  max-width:1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  width:260px;
+  background:var(--card);
+  border-radius:14px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  overflow:hidden;
+  text-align:center;
+  padding-bottom:15px;
+  transition:0.28s;
+  cursor:pointer;
+  border: 1px solid rgba(0,0,0,0.03);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.product-card:hover {
+  transform:scale(1.03);
+  box-shadow:0 8px 24px rgba(0,0,0,0.12);
+}
+.product-card img {
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  display:block;
+}
+.product-card h3 {
+  margin:10px 0 6px;
+  font-size:18px;
+  color:var(--accent);
+}
+.product-card .description {
+  font-size:13px;
+  color:#666;
+  padding:0 12px;
+  min-height:36px;
+}
+.weights {
+  margin:10px 0;
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.weight-btn {
+  border:1px solid #c00;
+  background:#fff;
+  color:#c00;
+  padding:5px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:700;
+}
+.weight-btn.active, .weight-btn:hover {
+  background:#c00;
+  color:#fff;
+}
+.price {
+  margin:8px 0;
+  font-size:16px;
+}
+.price span {
+  color:#c00;
+  font-weight:800;
+}
+.add-btn {
+  display:block;
+  width:78%;
+  margin:8px auto 12px;
+  padding:9px;
+  background:#c00;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-weight:800;
+  font-size:14px;
+  border-radius:8px;
+}
+.add-btn:hover { background:#900; }
+
+/* ================= MODAL ================= */
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.5);
+  z-index:999;
+}
+.modal-backdrop.show { display:flex; }
+
+.modal {
+  background:#fff;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.18);
+  width:min(900px,95%);
+  max-height:90vh;
+  overflow-y:auto;
+  animation:fadeIn 0.22s ease;
+}
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+.modal-header h2 {
+  font-size:20px;
+  color:var(--accent);
+  margin:0;
+}
+.close-btn {
+  background:#fff0f0;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-weight:bold;
+  border:none;
+  color:var(--accent);
+}
+.close-btn:hover {
+  background:var(--accent);
+  color:#fff;
+}
+
+.modal-content {
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+.modal-left {
+  flex:1;
+  text-align:center;
+  min-width:260px;
+}
+.modal-left img {
+  max-width:100%;
+  border-radius:10px;
+  display:block;
+  margin:0 auto;
+}
+.modal-left h3 {
+  margin:8px 0;
+  color:#333;
+}
+.modal-left .modal-price {
+  font-size:16px;
+  color:#c00;
+  margin:10px 0;
+  font-weight:800;
+}
+.modal-right {
+  flex:1;
+  min-width:260px;
+}
+.modal-right h4 {
+  margin:8px 0;
+  color:var(--accent);
+}
+.nutri-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  margin-top:8px;
+}
+.nutri-item {
+  background:#fff7f7;
+  padding:10px;
+  border-radius:10px;
+  font-size:14px;
+  border:1px solid #f5b5b5;
+  text-align:center;
+  font-weight:700;
+  color:#333;
+}
+#ingredientsText {
+  margin-top:8px;
+  font-size:14px;
+  color:#444;
+  background:#fff9f9;
+  padding:10px;
+  border-radius:10px;
+  line-height:1.5;
+  border:1px solid #f5d5d5;
+}
+
+/* Payment & forms */
+.payment-modal, .form-modal, .success-modal {
+  width:min(420px, 92%);
+  background:#fff;
+  border-radius:14px;
+  padding:18px;
+  animation:fadeIn 0.22s ease;
+  box-shadow:0 12px 30px rgba(0,0,0,0.25);
+  text-align:center;
+}
+.payment-modal h2, .form-modal h2, .success-modal h2 {
+  color:var(--accent);
+  margin-bottom:12px;
+}
+.payment-options button {
+  display:block;
+  width:100%;
+  margin:8px 0;
+  padding:12px;
+  border:1px solid #c00;
+  border-radius:8px;
+  background:#fff;
+  color:#c00;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.18s;
+}
+.payment-options button:hover {
+  background:#c00;
+  color:#fff;
+}
+
+.form-modal form { text-align:left; }
+.form-group { margin:10px 0; }
+.form-group label {
+  display:block;
+  font-size:14px;
+  margin-bottom:6px;
+  color:#444;
+}
+.form-group input {
+  width:100%;
+  padding:8px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:14px;
+}
+
+.submit-btn {
+  margin-top:8px;
+  padding:10px;
+  width:100%;
+  border:none;
+  background:#c00;
+  color:#fff;
+  font-size:15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:800;
+}
+.submit-btn:hover { background:#900; }
+
+.success-modal {
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  color:#fff;
+  padding:26px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.success-modal h2 {
+  font-size:22px;
+  color:#fff;
+  text-shadow:1px 1px 8px rgba(0,0,0,0.25);
+}
+.success-modal p {
+  margin:14px 0;
+  font-size:16px;
+  font-weight:800;
+  color:#222;
+  background:#fff;
+  padding:10px;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);
+}
+
+.close-btn-full {
+  margin-top:12px;
+  padding:10px;
+  width:100%;
+  border:none;
+  background:#222;
+  color:#fff;
+  font-size:15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+@keyframes fadeIn {
+  from { opacity:0; transform:scale(0.98);}
+  to { opacity:1; transform:scale(1);}
+}
+
+/* Responsive Cards */
+@media (max-width:900px){ .modal-content { flex-direction:column; } .product-card { width:46%; } }
+@media (max-width:600px){ .product-card { width:100%; } .hero { height:260px; } .hero h2 { font-size:22px; } }
+
+/* ================= FOOTER ================= */
+footer {
+  background: linear-gradient(135deg, #ff4d4d, #cc0000);
+  color: #fff;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-container h2,
+.footer-container h3 {
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.footer-about p { line-height: 1.6; }
+
+.footer-links ul { list-style: none; padding: 0; }
+.footer-links ul li { margin: 8px 0; }
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.footer-links ul li a:hover { color: #ffd700; }
+
+.footer-contact p { margin: 6px 0; }
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 8px;
+  font-size: 20px;
+  color: #fff;
+  transition: 0.3s;
+}
+.social-icons a:hover {
+  color: #ffd700;
+  transform: scale(1.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <!-- New Logo -->
+    <img src="chococharms.png.logo.jpeg" alt="Choco Charms Logo">
+
+    <!-- Name + Tagline (right side of logo) -->
+    <div class="logo-text">
+      <h1>Choco Charms</h1>
+      <p>🍩 “Jahan mithaas aur charm milte hain ek saath.”</p>
+    </div>
+  </div>
+
+  <!-- Hamburger Button (mobile ke liye) -->
+  <button class="menu-toggle" id="menuToggle">&#9776;</button>
+
+  <nav>
+    <ul id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="sweets.html">Products – Sweets</a></li>
+      <li><a href="bakery.html">Products – Bakery</a></li>
+      <li><a href="hampers.html">Gift Hampers</a></li>
+      <li><a href="Shopping Cart.html">Cart</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<!-- ===== Manual Image Slider Start ===== -->
+<div class="slider">
+  <div class="slides">
+    <div class="slide active"><img src="Bg 6.jpg" alt="Slide 1"></div>
+    <div class="slide"><img src="bg01.jpeg" alt="Slide 2"></div>
+    <div class="slide"><img src="Bg 1.jpeg" alt="Slide 3"></div>
+    <div class="slide"><img src="Bg 2.jpeg" alt="Slide 4"></div>
+    <div class="slide"><img src="bg02.jpeg" alt="Slide 5"></div>
+    <div class="slide"><img src="bg04.jpeg" alt="Slide 6"></div>
+    <div class="slide"><img src="Bg 5.jpeg" alt="Slide 7"></div>
+  </div>
+
+  <!-- Navigation Arrows -->
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</div>
+<!-- ===== Manual Image Slider End ===== -->
+
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="overlay"><h2>Freshly Baked Happiness Everyday 🍰</h2></div>
+  </div>
+
+  <!-- Products -->
+  <section class="featured">
+    <h2>Our Best Sellers</h2>
+    <p class="section-desc">
+      Discover the most loved items at London Bakers & Sweets. Click a card to view nutrition details or press ADD to start payment.
+    </p>
+
+   <div class="product-grid" id="productGrid">
+  <!-- Card 1 -->
+  <div class="product-card"
+       data-name="Chocolate Cake"
+       data-img="Matildas-Chocolate-Cake.jpg"
+       data-price-250="650" data-price-500="1200" data-price-1000="2200"
+       data-calories="420" data-protein="6" data-fat="22" data-carbs="52" data-sugar="30"
+       data-ingredients="Flour, Sugar, Cocoa, Eggs, Butter, Milk">
+    <img src="Matildas-Chocolate-Cake.jpg" alt="Chocolate Cake">
+    <h3>Chocolate Cake</h3>
+    <p class="description">Rich and moist chocolate cake, perfect for celebrations.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="20">1 pound</button>
+      <button class="weight-btn" data-price="35">2 pound</button>
+      <button class="weight-btn" data-price="49">3 pound</button>
+    </div>
+    <p class="price">$ <span class="price-value">20</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="product-card"
+       data-name="Gulab Jamun"
+       data-img="gula jamun.png"
+       data-price-250="300" data-price-500="550" data-price-1000="1000"
+       data-calories="260" data-protein="4" data-fat="8" data-carbs="44" data-sugar="32"
+       data-ingredients="Milk Solids, Sugar, Cardamom, Rosewater">
+    <img src="gula jamun.png" alt="Gulab Jamun">
+    <h3>Gulab Jamun</h3>
+    <p class="description">Soft syrupy gulab jamuns made with care.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="12">250 g</button>
+      <button class="weight-btn" data-price="19">500 g</button>
+      <button class="weight-btn" data-price="26">1 Kg</button>
+    </div>
+    <p class="price">$ <span class="price-value">8</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="product-card"
+       data-name="Rasgulla"
+       data-img="Rasgulla.jfif"
+       data-price-250="320" data-price-500="600" data-price-1000="1100"
+       data-calories="240" data-protein="5" data-fat="6" data-carbs="42" data-sugar="28"
+       data-ingredients="Chhena, Sugar Syrup, Cardamom">
+    <img src="Rasgulla.jfif" alt="Rasgulla">
+    <h3>Rasgulla</h3>
+    <p class="description">Soft spongy rasgullas in sweet syrup.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="13">250 g</button>
+      <button class="weight-btn" data-price="18">500 g</button>
+      <button class="weight-btn" data-price="27">1 Kg</button>
+    </div>
+    <p class="price">$ <span class="price-value">7</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="product-card"
+       data-name="Laddu"
+       data-img="LADDU.jpg"
+       data-price-250="280" data-price-500="520" data-price-1000="980"
+       data-calories="300" data-protein="5" data-fat="12" data-carbs="40" data-sugar="22"
+       data-ingredients="Gram Flour, Ghee, Sugar, Cardamom">
+    <img src="LADDU.jpg" alt="Laddu">
+    <h3>Laddu</h3>
+    <p class="description">Traditional laddu, made fresh with ghee.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="9">250 g</button>
+      <button class="weight-btn" data-price="14">500 g</button>
+      <button class="weight-btn" data-price="20">1 Kg</button>
+    </div>
+    <p class="price">$ <span class="price-value">12</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="product-card"
+       data-name="Strawberry Pastry"
+       data-img="strawberry pastry.jpg"
+       data-price-250="450" data-price-500="800" data-price-1000="1500"
+       data-calories="360" data-protein="4" data-fat="18" data-carbs="44" data-sugar="26"
+       data-ingredients="Flour, Butter, Sugar, Strawberry Filling">
+    <img src="strawberry pastry.jpg" alt="Strawberry Pastry">
+    <h3>Strawberry Pastry</h3>
+    <p class="description">Flaky pastry topped with fresh strawberry cream.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="12">250 g</button>
+      <button class="weight-btn" data-price="21">500 g</button>
+      <button class="weight-btn" data-price="33">1 Kg</button>
+    </div>
+    <p class="price">$ <span class="price-value">13</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="product-card"
+       data-name="Chocolate Donut"
+       data-img="chocolate donut.jfif"
+       data-price-250="250" data-price-500="480" data-price-1000="900"
+       data-calories="300" data-protein="3" data-fat="14" data-carbs="36" data-sugar="20"
+       data-ingredients="Flour, Sugar, Cocoa, Oil">
+    <img src="chocolate donut.jfif" alt="Chocolate Donut">
+    <h3>Chocolate Donut</h3>
+    <p class="description">Soft donut glazed with chocolate.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="9">1 piece</button>
+      <button class="weight-btn" data-price="18">2 pieces</button>
+      <button class="weight-btn" data-price="25">3 pieces</button>
+    </div>
+    <p class="price">$ <span class="price-value">11</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+
+  <!-- Card 7 -->
+  <div class="product-card"
+       data-name="Butter Cookies"
+       data-img="butter cookies.jfif"
+       data-price-250="600" data-price-500="1100" data-price-1000="2000"
+       data-calories="380" data-protein="5" data-fat="20" data-carbs="45" data-sugar="18"
+       data-ingredients="Flour, Butter, Sugar">
+    <img src="butter cookies.jfif" alt="Butter Cookies">
+    <h3>Butter Cookies</h3>
+    <p class="description">Crispy buttery cookies, baked fresh daily.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="10">250 g</button>
+      <button class="weight-btn" data-price="19">500 g</button>
+      <button class="weight-btn" data-price="27">1 Kg</button>
+    </div>
+    <p class="price">$ <span class="price-value">10</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+
+  <!-- Card 8 -->
+  <div class="product-card"
+       data-name="Fresh Bread"
+       data-img="Brown Bread.jpeg"
+       data-price-250="350" data-price-500="650" data-price-1000="1200"
+       data-calories="250" data-protein="8" data-fat="4" data-carbs="46" data-sugar="2"
+       data-ingredients="Flour, Water, Yeast, Salt">
+    <img src="Brown Bread.jpeg" alt="Fresh Bread">
+    <h3>Fresh Bread</h3>
+    <p class="description">Soft and fluffy bread baked every morning.</p>
+    <div class="weights">
+      <button class="weight-btn active" data-price="14">250 g</button>
+      <button class="weight-btn" data-price="21">500 g</button>
+      <button class="weight-btn" data-price="29">1 Kg</button>
+    </div>
+    <p class="price">$ <span class="price-value">15</span></p>
+    <button class="add-btn">ADD</button>
+  </div>
+</div>
+
+  </section>
+
+  <!-- Shared Nutrition Modal -->
+  <div class="modal-backdrop" id="nutritionBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Product</h2>
+        <button class="close-btn" id="closeNutrition" aria-label="Close">×</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-left">
+          <img id="modalImage" src="Assorted Cookies Hamper.jpeg" alt="product image">
+          <h3 id="modalName">Product</h3>
+          <div class="weights" id="modalWeights">
+            <!-- weight buttons inserted by JS -->
+          </div>
+          <p class="modal-price">$ <span id="modalPrice">0</span></p>
+          <button class="add-btn" id="modalAddBtn">ADD</button>
+        </div>
+        <div class="modal-right">
+          <h4>Nutrition Value</h4>
+          <div class="nutri-grid">
+            <div class="nutri-item" id="nutriCalories">Calories<br>0 kcal</div>
+            <div class="nutri-item" id="nutriProtein">Protein<br>0 g</div>
+            <div class="nutri-item" id="nutriFat">Fat<br>0 g</div>
+            <div class="nutri-item" id="nutriCarbs">Carbs<br>0 g</div>
+            <div class="nutri-item" id="nutriSugar">Sugar<br>0 g</div>
+          </div>
+          <h4 style="margin-top:12px;">Ingredients</h4>
+          <p id="ingredientsText">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div class="modal-backdrop" id="paymentBackdrop" aria-hidden="true">
+    <div class="payment-modal">
+      <h2>Select Payment Method</h2>
+      <div class="payment-options">
+        <button data-method="Debit Card">Debit Card</button>
+        <button data-method="JazzCash">JazzCash</button>
+        <button data-method="Cash on Delivery">Cash on Delivery</button>
+        <button data-method="Bank Account">Bank Account</button>
+      </div>
+      <button class="close-btn-full" id="closePayment">Close</button>
+    </div>
+  </div>
+
+  <!-- Payment Form Modal -->
+  <div class="modal-backdrop" id="formBackdrop" aria-hidden="true">
+    <div class="form-modal" role="dialog" aria-modal="true">
+      <h2 id="formTitle">Payment Form</h2>
+      <form id="paymentForm" novalidate>
+        <div class="form-group">
+          <label for="nameField">Name</label>
+          <input type="text" id="nameField" required pattern="[A-Za-z\s]+" title="Only alphabets allowed">
+        </div>
+        <div class="form-group">
+          <label for="numberField">Number</label>
+          <input type="text" id="numberField" required pattern="03[0-9]{9}" title="Must start with 03 and be 11 digits">
+        </div>
+        <div class="form-group">
+          <label for="pinField">PIN</label>
+          <input type="password" id="pinField" required pattern="[0-9]{4}" maxlength="4" title="Enter 4 digits only">
+        </div>
+        <div class="form-group">
+          <label for="amountField">Amount</label>
+          <input type="text" id="amountField" readonly>
+        </div>
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-backdrop" id="successBackdrop" aria-hidden="true">
+    <div class="success-modal">
+      <h2>🎉 Congratulations!</h2>
+      <p id="successText">Your payment was successful.</p>
+      <button class="close-btn-full" id="closeSuccess">Close</button>
+    </div>
+  </div>
+<!-- ===== Footer Start ===== -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-about">
+      <h2>choco charms</h2>
+      <p>Delicious cakes, sweets, and baked items freshly made every day with love and care.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="sweets.html">Menu</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h3>Contact Us</h3>
+      <p>📍 Karachi, Pakistan</p>
+      <p>📞 +92 300 1234567</p>
+      <p>✉️ info@chococharms.com</p>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 chococharms. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- ===== Footer End ===== -->
+<script>
+(function(){
+  const productGrid = document.getElementById('productGrid');
+  const cards = Array.from(productGrid.querySelectorAll('.product-card'));
+
+  // --------- Nutrition Modal elements ----------
+  const nutritionBackdrop = document.getElementById('nutritionBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalName = document.getElementById('modalName');
+  const modalImage = document.getElementById('modalImage');
+  const modalWeights = document.getElementById('modalWeights');
+  const modalPriceEl = document.getElementById('modalPrice');
+  const modalAddBtn = document.getElementById('modalAddBtn');
+  const closeNutrition = document.getElementById('closeNutrition');
+
+  const nutriCalories = document.getElementById('nutriCalories');
+  const nutriProtein = document.getElementById('nutriProtein');
+  const nutriFat = document.getElementById('nutriFat');
+  const nutriCarbs = document.getElementById('nutriCarbs');
+  const nutriSugar = document.getElementById('nutriSugar');
+  const ingredientsText = document.getElementById('ingredientsText');
+
+  // --------- Payment elements ----------
+  const paymentBackdrop = document.getElementById('paymentBackdrop');
+  const formBackdrop = document.getElementById('formBackdrop');
+  const successBackdrop = document.getElementById('successBackdrop');
+  const closePayment = document.getElementById('closePayment');
+  const formTitle = document.getElementById('formTitle');
+  const amountField = document.getElementById('amountField');
+  const paymentForm = document.getElementById('paymentForm');
+  const successText = document.getElementById('successText');
+
+  let activeCard = null;     
+  let activePrice = null;    
+  let activeMethod = null;
+
+  // --------- Helper to set card price ----------
+  function handleCardWeightButtons(card) {
+    const priceEl = card.querySelector('.price-value');
+    const weightBtns = Array.from(card.querySelectorAll('.weight-btn'));
+    weightBtns.forEach(btn=>{
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        weightBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = btn.getAttribute('data-price');
+        priceEl.textContent = p;
+        card.setAttribute('data-current-price', p);
+      });
+    });
+  }
+
+  // --------- Initialize Cards ----------
+  cards.forEach(card=>{
+    const defaultBtn = card.querySelector('.weight-btn.active') || card.querySelector('.weight-btn');
+    if(defaultBtn) {
+      const p = defaultBtn.getAttribute('data-price');
+      card.setAttribute('data-current-price', p);
+      card.querySelector('.price-value').textContent = p;
+    }
+    handleCardWeightButtons(card);
+
+    // Open nutrition modal
+    card.addEventListener('click', function(e){
+      if(e.target.closest('.weight-btn') || e.target.closest('.add-btn')) return;
+      openNutritionModal(card);
+    });
+
+    // Add button → Payment
+    const addBtn = card.querySelector('.add-btn');
+    addBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      activeCard = card;
+      activePrice = card.getAttribute('data-current-price');
+      openPaymentModal();
+    });
+  });
+
+  // --------- Open Nutrition Modal ----------
+  function openNutritionModal(card) {
+    activeCard = card;
+    modalTitle.textContent = card.dataset.name;
+    modalName.textContent = card.dataset.name;
+    modalImage.src = card.dataset.img;
+    modalImage.alt = card.dataset.name;
+
+    // Nutrition
+    nutriCalories.innerHTML = `Calories<br>${card.dataset.calories} kcal`;
+    nutriProtein.innerHTML = `Protein<br>${card.dataset.protein} g`;
+    nutriFat.innerHTML = `Fat<br>${card.dataset.fat} g`;
+    nutriCarbs.innerHTML = `Carbs<br>${card.dataset.carbs} g`;
+    nutriSugar.innerHTML = `Sugar<br>${card.dataset.sugar} g`;
+    ingredientsText.textContent = card.dataset.ingredients;
+
+    // Weights
+    modalWeights.innerHTML = '';
+    const weights = [
+      {label:'250 g', price: card.dataset.price250},
+      {label:'500 g', price: card.dataset.price500},
+      {label:'1 Kg', price: card.dataset.price1000}
+    ];
+    weights.forEach((w,i)=>{
+      if(!w.price) return;
+      const btn = document.createElement('button');
+      btn.className = 'weight-btn' + (i===0 ? ' active':'');
+      btn.textContent = w.label;
+      btn.dataset.price = w.price;
+
+      btn.addEventListener('click', ()=>{
+        modalWeights.querySelectorAll('.weight-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        modalPriceEl.textContent = w.price;
+        activePrice = w.price;
+      });
+
+      modalWeights.appendChild(btn);
+    });
+
+    modalPriceEl.textContent = weights[0].price;
+    activePrice = weights[0].price;
+
+    nutritionBackdrop.classList.add('show');
+  }
+
+  // Close nutrition modal
+  closeNutrition.addEventListener('click', ()=>{
+    nutritionBackdrop.classList.remove('show');
+  });
+
+  // Add from modal → Payment
+  modalAddBtn.addEventListener('click', ()=>{
+    nutritionBackdrop.classList.remove('show');
+    openPaymentModal();
+  });
+
+  // --------- Open Payment Modal ----------
+  function openPaymentModal(){
+    paymentBackdrop.classList.add('show');
+  }
+
+  // Close Payment
+  closePayment.addEventListener('click', ()=>{
+    paymentBackdrop.classList.remove('show');
+  });
+
+  // Handle payment method
+  paymentBackdrop.querySelectorAll('.payment-options button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeMethod = btn.dataset.method;
+      paymentBackdrop.classList.remove('show');
+      openFormModal(activeMethod);
+    });
+  });
+
+  // --------- Open Form Modal ----------
+  function openFormModal(method){
+    formTitle.textContent = `${method} Payment Form`;
+    amountField.value = activePrice || "0";
+    formBackdrop.classList.add('show');
+  }
+
+  // --------- Handle form submit ----------
+  paymentForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!paymentForm.checkValidity()){
+      paymentForm.reportValidity();
+      return;
+    }
+    formBackdrop.classList.remove('show');
+    openSuccessModal();
+  });
+
+  function openSuccessModal(){
+    successText.textContent = `Your ${activeMethod} payment of ₨ ${activePrice} was successful.`;
+    successBackdrop.classList.add('show');
+  }
+
+  document.getElementById('closeSuccess').addEventListener('click', ()=>{
+    successBackdrop.classList.remove('show');
+  });
+
+  // --------- Slider Functionality ----------
+  const slides = document.querySelectorAll(".slide");
+  const prevBtn = document.querySelector(".prev");
+  const nextBtn = document.querySelector(".next");
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+
+  prevBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex === 0) ? slides.length - 1 : currentIndex - 1;
+    showSlide(currentIndex);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex === slides.length - 1) ? 0 : currentIndex + 1;
+    showSlide(currentIndex);
+  });
+
+  // Show first slide initially
+  showSlide(currentIndex);
+
+})();
+ const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+</script>
+
+
+</body>
+</html>
